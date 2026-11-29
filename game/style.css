@@ -1,0 +1,151 @@
+/* Crash Yard — layout and toolbar styling. Canvas is 1280x720; the page
+   scales it to the window while the toolbar stays readable. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #1c2733;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: #f1faee;
+}
+
+#app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 10px 12px 16px;
+}
+
+#topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 4px 10px;
+}
+
+.brand {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: #ffd93b;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.brand span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #a8dadc;
+}
+
+.hud {
+  display: flex;
+  gap: 10px;
+}
+
+.hud span {
+  background: #243447;
+  border: 1px solid #3a5068;
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+#hud-score { color: #ffd93b; }
+
+#toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  background: #243447;
+  border: 1px solid #3a5068;
+  border-radius: 10px;
+  padding: 8px;
+  margin-bottom: 10px;
+}
+
+.group-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8fa8bf;
+  margin: 0 2px 0 6px;
+}
+
+#toolbar button {
+  background: #31465e;
+  color: #f1faee;
+  border: 1px solid #4a6584;
+  border-radius: 8px;
+  padding: 8px 11px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#toolbar button:hover { background: #3d5a78; }
+
+#toolbar button.active {
+  background: #ffd93b;
+  color: #1c2733;
+  border-color: #ffd93b;
+}
+
+#toolbar button.action {
+  background: #e63946;
+  border-color: #ff6b6b;
+}
+
+#toolbar button.action:hover { background: #f2545f; }
+
+#stage {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #3a5068;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #7ec8f7;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#help {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  background: rgba(20, 30, 42, 0.78);
+  color: #eaf6ff;
+  font-size: 12px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  max-width: 860px;
+}
+
+#toast {
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  background: rgba(20, 30, 42, 0.85);
+  color: #ffd93b;
+  font-size: 30px;
+  font-weight: 900;
+  padding: 12px 26px;
+  border-radius: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}

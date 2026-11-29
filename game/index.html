@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash Yard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🧱 CRASH YARD <span>physics sandbox</span></div>
+    <div class="hud">
+      <span id="hud-score">Score 0</span>
+      <span id="hud-parts">Parts 0</span>
+      <span id="hud-shots">Cannon 0</span>
+    </div>
+  </header>
+
+  <nav id="toolbar" aria-label="Build toolbar">
+    <span class="group-label">Build</span>
+    <button data-tool="block" title="Wood block (1)">🟫 Block</button>
+    <button data-tool="beam" title="Wood beam (2)">📏 Beam</button>
+    <button data-tool="ball" title="Bouncy ball (3)">🔵 Ball</button>
+    <button data-tool="wheel" title="Wheel (4)">🛞 Wheel</button>
+    <button data-tool="rocket" title="Rocket (5)">🚀 Rocket</button>
+    <button data-tool="bomb" title="Bomb (6)">💣 Bomb</button>
+    <button data-tool="select" title="Drag parts (7)">✋ Drag</button>
+    <button data-tool="erase" title="Erase a part (8)">🧽 Erase</button>
+    <button data-tool="wreck" title="Wrecking ball (9)">⛓️ Wrecking Ball</button>
+    <span class="group-label">Smash</span>
+    <button id="btn-fire" class="action" title="Fire the cannon (Space)">💥 FIRE</button>
+    <button id="btn-boom" class="action" title="Detonate all bombs (B)">🧨 BOOM</button>
+    <button id="btn-car" title="Spawn a car">🚗 Car</button>
+    <button id="btn-rockets" title="Ignite all rockets">🔥 Rockets</button>
+    <span class="group-label">World</span>
+    <button id="btn-drive-left" title="Drive left (A)">◀ Drive</button>
+    <button id="btn-drive-right" title="Drive right (D)">Drive ▶</button>
+    <button id="btn-pause" title="Pause (P)">⏸ Pause</button>
+    <button id="btn-gravity" title="Toggle low gravity (G)">🌍 Gravity</button>
+    <button id="btn-reset" title="Rebuild the yard (R)">🔄 Reset</button>
+    <button id="btn-clear" title="Clear your parts (C)">🗑️ Clear</button>
+  </nav>
+
+  <div id="stage">
+    <canvas id="game"></canvas>
+    <div id="toast"></div>
+    <div id="help">
+      Click to place parts · Drag to move them · Knock the red ★ targets off the tower for +100 ·
+      Keys: 1–9 tools · Space fire · B boom · R reset · C clear · P pause · G gravity · ← → drive
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
